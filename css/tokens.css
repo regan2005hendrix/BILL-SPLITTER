@@ -267,26 +267,26 @@
 }
 
 [data-theme="dark"] {
-  --color-paper: #000000;
-  --color-paper-2: #0a0a0a;
-  --color-paper-3: #111111;
-  --color-card: #080808;
-  --color-card-elevated: #111111;
+  --color-paper: #030805;
+  --color-paper-2: #0a0f0c;
+  --color-paper-3: #111714;
+  --color-card: #080c0a;
+  --color-card-elevated: #111714;
   --color-ink: #f5f7f5;
   --color-ink-2: #d0d6d1;
   --color-muted: #a4ada6;
   --color-dim: #7a847d;
   --color-rule: #252a26;
   --color-rule-2: #38413a;
-  --color-graphite: #000000;
-  --color-graphite-2: #0a0a0a;
+  --color-graphite: #050a07;
+  --color-graphite-2: #0a0f0c;
   --color-graphite-ink: #f5f7f5;
   --color-graphite-muted: #a4ada6;
   --color-graphite-rule: #252a26;
-  --color-accent: #66d796;
+  --color-accent: #176b48;
   --color-accent-2: #a3edbc;
   --color-accent-wash: #102419;
-  --color-accent-ink: #00170a;
+  --color-accent-ink: #f5f7f5;
   --color-focus: #8febaf;
   --color-accent-deep: #48b978;
   --color-accent-edge: #28774d;
