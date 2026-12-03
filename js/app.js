@@ -383,13 +383,15 @@ function setupModalClosers() {
    Navigation Tabs
    ========================================================================== */
 
+function switchToTab(targetTab) {
+  modeTabBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === targetTab));
+  showView(targetTab);
+}
+
 function initTabs() {
   modeTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const targetTab = btn.getAttribute('data-tab');
-      modeTabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      showView(targetTab);
+      switchToTab(btn.getAttribute('data-tab'));
     });
   });
   document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => {
@@ -865,6 +867,14 @@ function renderQuickSplit() {
   } else if (quickCollectionMeter) {
     quickCollectionMeter.style.display = 'none';
   }
+
+  // Update live dashboard intro stats
+  const statOpenBills = document.getElementById('stat-open-bills');
+  const statPaymentsDue = document.getElementById('stat-payments-due');
+  const statSettledToday = document.getElementById('stat-settled-today');
+  if (statOpenBills) statOpenBills.textContent = String(calc.total > 0 ? 1 : 0);
+  if (statPaymentsDue) statPaymentsDue.textContent = String(Math.max(0, debtors.length - paidDebtorsCount));
+  if (statSettledToday) statSettledToday.textContent = `${cur}${totalDebtCollected.toFixed(0)}`;
 
   // 7. Render Individual Person Breakdown Cards with Status & Direct UPI Pay Buttons
   personBreakdownList.innerHTML = '';
@@ -2023,6 +2033,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initGroupLedger();
   initPaymentConfirmation();
   const sharedLedgerRoot = document.getElementById('shared-ledger-root');
-  if (sharedLedgerRoot) initSharedUI(sharedLedgerRoot, { getLocalTrip: getActiveTrip });
+  if (sharedLedgerRoot) {
+    initSharedUI(sharedLedgerRoot, {
+      getLocalTrip: getActiveTrip,
+      onPublicPaymentLink: () => switchToTab('group-ledger')
+    });
+  }
 });
 

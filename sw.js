@@ -9,6 +9,9 @@ const ASSETS_TO_CACHE = [
   './js/ocr.js',
   './js/ledger.js',
   './js/qr.js',
+  './js/firebase-config.js',
+  './js/shared-ledger.js',
+  './js/shared-ui.js',
   './manifest.json'
 ];
 

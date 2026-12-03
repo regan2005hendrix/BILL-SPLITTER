@@ -6,6 +6,7 @@ import {
   createPaymentLink, observePaymentLinks, observePublicPaymentLink, submitPublicPaymentLink,
   confirmPaymentLink, calculateSharedBalances
 } from './shared-ledger.js';
+import { renderPaymentQRCode, generatePaymentURI } from './qr.js';
 
 let root;
 let user = null;
@@ -67,13 +68,27 @@ function renderPublicPaymentLink(link) {
   }
   const paid = link.status === 'confirmed';
   const submitted = link.status === 'submitted';
-  root.innerHTML = `<section class="panel" style="max-width:620px; margin:var(--space-xl) auto;">
+  const paymentURI = link.upiHandle
+    ? generatePaymentURI(link.upiHandle, link.amount, `Pay ${link.toName} via Tabby`, link.toName)
+    : '';
+  root.innerHTML = `<section class="panel upi-modal-content" style="max-width:620px; margin:var(--space-xl) auto;">
     <h2 class="panel-title">Payment request</h2>
     <p class="panel-desc">${esc(link.fromName)} owes ${esc(link.toName)}</p>
-    <div class="receipt-card"><div class="summary-row"><span>Amount due</span><strong class="mono amount">${amount(link.currency, link.amount)}</strong></div>${link.upiHandle ? `<div class="summary-row"><span>Pay to UPI</span><span class="mono">${esc(link.upiHandle)}</span></div>` : ''}</div>
-    <p class="panel-desc" style="margin-top:var(--space-md)">${paid ? 'Payment confirmed by the collector.' : submitted ? 'Payment submitted — waiting for the collector to confirm it.' : 'After making the transfer, mark it as paid so the collector can verify it.'}</p>
-    ${!paid && !submitted ? '<button id="public-paid" class="key key--primary" type="button">I have paid</button>' : ''}
+    <div class="receipt-card" style="margin-top:var(--space-md); text-align:left;">
+      <div class="summary-row"><span>Amount due</span><strong class="mono amount">${amount(link.currency, link.amount)}</strong></div>
+      ${link.upiHandle ? `<div class="summary-row"><span>Pay to UPI</span><span class="mono">${esc(link.upiHandle)}</span></div>` : ''}
+    </div>
+    ${!paid && link.upiHandle ? '<div id="public-qr-code" class="qr-container"></div>' : ''}
+    <p class="panel-desc" style="margin-top:var(--space-md)">${paid ? 'Payment confirmed by the collector.' : submitted ? 'Payment submitted, waiting for the collector to confirm it.' : 'Scan the QR or transfer via UPI, then mark it as paid so the collector can verify it.'}</p>
+    <div class="form-row" style="margin-top:var(--space-md); justify-content:center; flex-wrap:wrap;">
+      ${!paid && paymentURI ? `<a id="public-upi-open" class="key" href="${esc(paymentURI)}">Open in UPI App</a>` : ''}
+      ${!paid && !submitted ? '<button id="public-paid" class="key key--primary" type="button">I have paid</button>' : ''}
+    </div>
   </section>`;
+  if (!paid && link.upiHandle) {
+    const qrTarget = root.querySelector('#public-qr-code');
+    if (qrTarget) renderPaymentQRCode(qrTarget, paymentURI);
+  }
   root.querySelector('#public-paid')?.addEventListener('click', () => run(() => submitPublicPaymentLink(link.id), 'Payment submitted for verification.'));
 }
 
@@ -229,7 +244,10 @@ export async function initSharedUI(container, options = {}) {
   if (!isSharedLedgerEnabled()) return renderSetupMessage();
   await initialiseSharedLedger();
   const paymentLinkId = new URLSearchParams(window.location.search).get('pay');
-  if (paymentLinkId) return observePublicPaymentLink(paymentLinkId, renderPublicPaymentLink);
+  if (paymentLinkId) {
+    options.onPublicPaymentLink?.();
+    return observePublicPaymentLink(paymentLinkId, renderPublicPaymentLink);
+  }
   // Email-link sign-in must finish on the same browser (or ask for the email
   // address once when the user opened the link somewhere else).
   try {

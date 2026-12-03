@@ -242,6 +242,28 @@
   --shadow-key: 0 2px 0 var(--color-key-edge), 0 3px 7px rgba(21, 58, 36, 0.1);
   --shadow-key-accent: 0 2px 0 var(--color-accent-edge), 0 7px 15px rgba(23, 107, 72, 0.20);
   --shadow-brand-icon: 0 10px 20px rgba(23, 107, 72, 0.18);
+  --shadow-tab-active: 0 2px 8px rgba(19, 62, 39, 0.08);
+  --color-intro-bg: #e9f4ea;
+  --color-intro-border: #dce6dc;
+  --color-intro-ink: #14251d;
+  --color-intro-muted: #476154;
+  --color-orbit-border: #b9d7be;
+  --color-visual-person-border: #f7f8f4;
+  --shadow-visual-person: 0 6px 18px rgba(21, 58, 36, 0.15);
+  --color-visual-p1-bg: #f6c490;
+  --color-visual-p1-ink: #6b3d1a;
+  --color-visual-p2-bg: #93c8aa;
+  --color-visual-p2-ink: #0f472d;
+  --color-visual-p3-bg: #cdb6ec;
+  --color-visual-p3-ink: #4f3670;
+  --color-visual-receipt-bg: #ffffff;
+  --color-visual-receipt-border: #d7e6d8;
+  --color-visual-receipt-bar: #dcebdd;
+  --shadow-visual-receipt: 0 14px 28px rgba(21, 58, 36, 0.12);
+  --color-visual-pill-bg: #ffffff;
+  --color-visual-pill-border: #badcc3;
+  --color-visual-pill-ink: #176b48;
+  --shadow-visual-pill: 0 4px 12px rgba(21, 58, 36, 0.1);
 }
 
 [data-theme="dark"] {
@@ -281,6 +303,28 @@
   --shadow-key: 0 2px 0 var(--color-key-edge), 0 4px 10px rgba(0, 0, 0, 0.34);
   --shadow-key-accent: 0 2px 0 #28774d, 0 8px 18px rgba(102, 215, 150, 0.12);
   --shadow-brand-icon: 0 10px 24px rgba(102, 215, 150, 0.12);
+  --shadow-tab-active: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --color-intro-bg: #101c15;
+  --color-intro-border: #294534;
+  --color-intro-ink: #f0f8f1;
+  --color-intro-muted: #b4c7b8;
+  --color-orbit-border: #28553a;
+  --color-visual-person-border: #101c15;
+  --shadow-visual-person: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --color-visual-p1-bg: #355e44;
+  --color-visual-p1-ink: #e7f5ea;
+  --color-visual-p2-bg: #2d744a;
+  --color-visual-p2-ink: #e7ffed;
+  --color-visual-p3-bg: #4a3a68;
+  --color-visual-p3-ink: #eee6ff;
+  --color-visual-receipt-bg: #1b2920;
+  --color-visual-receipt-border: #34503d;
+  --color-visual-receipt-bar: #365543;
+  --shadow-visual-receipt: 0 18px 32px rgba(0, 0, 0, 0.36);
+  --color-visual-pill-bg: #19291f;
+  --color-visual-pill-border: #365743;
+  --color-visual-pill-ink: #66d796;
+  --shadow-visual-pill: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* Green-only participant colors across both themes. */
